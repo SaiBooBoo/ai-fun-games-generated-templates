@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍕 are you hungry? · yes/no fun</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fbe9e7 0%, #ffccbc 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            margin: 0;
+        }
+
+        .card {
+            background: rgba(255, 245, 235, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 4rem 2rem 4rem 2rem;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.15), 0 10px 20px rgba(0, 0, 0, 0.05);
+            padding: 3rem 3.5rem;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        h1 {
+            font-size: 3.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #4e2e28;
+            margin-bottom: 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.3rem 0.6rem;
+        }
+
+        .hungry-emoji {
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(6deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            color: #6b4a40;
+            background: rgba(255, 225, 210, 0.5);
+            padding: 0.3rem 1.4rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 2.5rem;
+            backdrop-filter: blur(4px);
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 120px;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        .btn {
+            border: none;
+            background: white;
+            padding: 1rem 2.8rem;
+            font-size: 1.9rem;
+            font-weight: 600;
+            border-radius: 120px;
+            box-shadow: 0 8px 0 #b88a7a, 0 12px 30px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.08s linear;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            touch-action: manipulation;
+            user-select: none;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            min-width: 140px;
+        }
+
+        .btn-yes {
+            background: #f9e0d0;
+            color: #3d231e;
+            box-shadow: 0 8px 0 #c79a88, 0 12px 30px rgba(0, 0, 0, 0.08);
+            transition: 0.1s cubic-bezier(0.2, 1.2, 0.4, 1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .btn-yes:hover {
+            background: #fcdbc8;
+            transform: scale(1.02);
+        }
+
+        .btn-no {
+            background: #e1d0c9;
+            color: #382b26;
+            box-shadow: 0 8px 0 #a98f84, 0 12px 30px rgba(0, 0, 0, 0.08);
+            transition: 0.1s ease;
+        }
+
+        .btn-no:hover {
+            background: #dac6bd;
+            transform: scale(0.98);
+        }
+
+        /* yes button moving around: will be applied via JS */
+        .btn-yes--moving {
+            position: relative;
+            transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 8px 0 #c79a88, 0 18px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .message-box {
+            margin-top: 2.4rem;
+            padding: 0.8rem 1.8rem;
+            font-size: 1.7rem;
+            font-weight: 500;
+            color: #2d1e19;
+            background: rgba(255, 235, 220, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 60px;
+            display: inline-block;
+            min-height: 4.5rem;
+            border: 1px solid rgba(255, 215, 190, 0.6);
+            transition: 0.2s;
+            box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.6);
+            line-height: 1.4;
+            min-width: 200px;
+        }
+
+        .message-box span {
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        .footer-note {
+            margin-top: 2rem;
+            color: #7a5e54;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            letter-spacing: 0.3px;
+            border-top: 1px dashed #ccb2a6;
+            padding-top: 1.5rem;
+        }
+
+        /* responsive */
+        @media (max-width: 500px) {
+            .card { padding: 2rem 1.8rem; }
+            h1 { font-size: 2.6rem; }
+            .btn { padding: 0.8rem 1.8rem; font-size: 1.6rem; min-width: 110px; }
+            .button-group { gap: 1.5rem; }
+        }
+
+        /* emoji decoration */
+        .emoji-big {
+            font-size: 2.8rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>
+        <span class="hungry-emoji">🍽️</span>
+        are you hungry?
+        <span class="hungry-emoji" style="animation-delay: 0.5s;">🤔</span>
+    </h1>
+    <div class="subhead">✨ pick one ✨</div>
+
+    <div class="button-group" id="buttonGroup">
+        <button class="btn btn-yes" id="yesBtn">👍 Yes</button>
+        <button class="btn btn-no" id="noBtn">👎 No</button>
+    </div>
+
+    <div class="message-box" id="messageBox">
+        <span id="messageText">😋 choose your answer</span>
+    </div>
+    <div class="footer-note">💘 hover no · yes runs away</div>
+</div>
+
+<script>
+    (function() {
+        "use strict";
+
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const messageText = document.getElementById('messageText');
+        const buttonGroup = document.getElementById('buttonGroup');
+
+        // initial message
+        let currentMessage = '😋 choose your answer';
+        messageText.textContent = currentMessage;
+
+        // ----- helper: random position inside the button group -----
+        function getRandomPosition(btnElement) {
+            const groupRect = buttonGroup.getBoundingClientRect();
+            const btnRect = btnElement.getBoundingClientRect();
+
+            // compute available space (relative to buttonGroup)
+            const groupWidth = groupRect.width;
+            const groupHeight = groupRect.height;
+
+            // button dimensions (approx, using offsetWidth/Height)
+            const btnWidth = btnElement.offsetWidth || 140;
+            const btnHeight = btnElement.offsetHeight || 70;
+
+            // padding to avoid clipping
+            const padX = 8;
+            const padY = 8;
+
+            // max left/top so button stays inside group
+            const maxLeft = Math.max(0, groupWidth - btnWidth - padX);
+            const maxTop = Math.max(0, groupHeight - btnHeight - padY);
+
+            // if group too small, fallback to center
+            if (maxLeft <= 0 || maxTop <= 0) {
+                return { left: 0, top: 0 };
+            }
+
+            const randomLeft = Math.floor(Math.random() * (maxLeft - padX + 1)) + padX;
+            const randomTop = Math.floor(Math.random() * (maxTop - padY + 1)) + padY;
+
+            return { left: randomLeft, top: randomTop };
+        }
+
+        // ----- move yes button randomly (relative to parent) -----
+        function moveYesButtonRandomly() {
+            // ensure button is positioned relative to group
+            if (!yesBtn.style.position || yesBtn.style.position === 'static') {
+                yesBtn.style.position = 'relative';
+                yesBtn.classList.add('btn-yes--moving');
+            }
+
+            // get random position inside group
+            const pos = getRandomPosition(yesBtn);
+
+            // apply with smooth transition (already set in css)
+            yesBtn.style.left = pos.left + 'px';
+            yesBtn.style.top = pos.top + 'px';
+
+            // also keep within group by not overflowing (left/top already constrained)
+            // but we also need to reset transform if any, to avoid interference
+            yesBtn.style.transform = 'none';
+        }
+
+        // ----- reset yes button position to default (centered in flow) -----
+        function resetYesButtonPosition() {
+            yesBtn.style.position = 'relative';
+            yesBtn.style.left = '0px';
+            yesBtn.style.top = '0px';
+            yesBtn.style.transform = 'none';
+            // remove the moving class if needed (but keep it for style)
+            yesBtn.classList.add('btn-yes--moving'); 
+        }
+
+        // ----- message updates -----
+        function setMessage(text) {
+            messageText.textContent = text;
+        }
+
+        // ----- event: hover on NO -----
+        noBtn.addEventListener('mouseenter', function() {
+            setMessage('😊 Okay, let\'s go eat! 🍕');
+            // reset yes button to original position when no is hovered (optional)
+            // but we want the yes button to stay wherever it is, we just change message.
+            // Actually, we want to reset YES to original position? 
+            // The spec: "When user moved their mouse to no the text will display Okay, let's go eat"
+            // It doesn't say to move the yes button. But yes button is already moving on hover yes.
+            // We'll keep yes button wherever it is, but we could optionally reset it.
+            // I think it's fun to reset yes to center when hovering no? 
+            // But no spec says that, so we just update message.
+            // However, we also want to keep it clean: we reset yes position to avoid it being stuck outside?
+            // Let's keep it neutral: we don't reset yes, but we could if we want.
+            // I'll reset yes to center on no hover for better UX (so it doesn't stay hidden)
+            resetYesButtonPosition();
+        });
+
+        // ----- event: leave NO (optional) -----
+        noBtn.addEventListener('mouseleave', function() {
+            // only change message if user is not hovering yes? 
+            // But yes hover will override. 
+            // We'll set a default message if no other interaction.
+            // But we don't want to reset message while yes is moving, because yes hover triggers its own message.
+            // We'll use a flag or check. But simpler: just set default if not hovering yes.
+            // We'll handle in yes hover.
+            if (!yesBtn.matches(':hover')) {
+                setMessage('😋 choose your answer');
+            }
+        });
+
+        // ----- event: hover on YES (move around) -----
+        yesBtn.addEventListener('mouseenter', function(e) {
+            // show playful message
+            setMessage('😆 hehe, you can\'t catch me!');
+
+            // move the yes button randomly
+            moveYesButtonRandomly();
+
+            // also, every time we hover, we move again.
+            // but we want to keep moving while hovering? Actually, we want to move when hovered over.
+            // But if the user keeps the mouse on the button, we want it to keep moving? 
+            // the classic "move when hover" means each time the mouse enters the button, it moves.
+            // If the user moves mouse over the button while it's moving, it will trigger again.
+            // This works: each mouseenter triggers a new random position.
+            // However, we need to avoid a flicker if the mouse is already on the button and it moves.
+            // We'll also add a mousemove trick: but we want it to move only on hover entry.
+            // To make it more chaotic, we can move on mouseover, but we also want it to move away
+            // when the mouse is over it. The classic approach uses mouseover.
+            // We'll use mouseenter (which fires each time the pointer enters the element).
+            // That is enough to make it jump.
+        });
+
+        // also move on mouseover (just to be extra responsive, but mouseenter is enough)
+        yesBtn.addEventListener('mouseover', function(e) {
+            // but we only want to move if the mouse is over the button
+            // but mouseover triggers also when moving inside, we want to avoid infinite loop.
+            // We'll use a flag to avoid excessive moves.
+            // Since mouseenter fires only once per entry, we already move there.
+            // But to keep it moving while the mouse is over (like classic), we can add mousemove.
+            // But that might be too aggressive. The classic implementation moves on hover.
+            // We'll also add a mousemove inside yes button to move it while the mouse is over.
+            // This will make it super funny.
+        });
+
+        // ----- mousemove on YES: move continuously while mouse is over -----
+        let moveTimeout = null;
+        yesBtn.addEventListener('mousemove', function(e) {
+            // throttle a bit
+            if (moveTimeout) {
+                clearTimeout(moveTimeout);
+            }
+            moveTimeout = setTimeout(() => {
+                // move the button to a new random position 
+                // but only if the mouse is still over the button
+                if (yesBtn.matches(':hover')) {
+                    moveYesButtonRandomly();
+                    setMessage('😜 keep chasing!');
+                }
+                moveTimeout = null;
+            }, 80); // delay to make it jumpy but not too fast
+        });
+
+        // clean timeout on mouseleave
+        yesBtn.addEventListener('mouseleave', function() {
+            if (moveTimeout) {
+                clearTimeout(moveTimeout);
+                moveTimeout = null;
+            }
+            // set message back if not on no
+            if (!noBtn.matches(':hover')) {
+                setMessage('😋 choose your answer');
+            }
+            // we could reset position? but we let it stay where it is.
+        });
+
+        // ----- additional: if user clicks yes or no (optional) -----
+        yesBtn.addEventListener('click', function(e) {
+            setMessage('🍕 yes! let\'s feast! 🥳');
+            // move again on click
+            moveYesButtonRandomly();
+        });
+
+        noBtn.addEventListener('click', function(e) {
+            setMessage('😄 okay, let\'s go eat! (no means yes)');
+            resetYesButtonPosition();
+        });
+
+        // ----- reset position on window resize (keep inside) -----
+        window.addEventListener('resize', function() {
+            // if yes button is positioned absolute/relative, we might adjust
+            // but we just reset to avoid going out of bounds
+            if (yesBtn.style.position === 'relative' && (yesBtn.style.left !== '0px' || yesBtn.style.top !== '0px')) {
+                // we could re-position but better to keep it simple: reset to center
+                // but we want to keep the fun, so we move it to a new random position inside new bounds.
+                if (yesBtn.matches(':hover')) {
+                    // if hover, keep moving
+                    moveYesButtonRandomly();
+                } else {
+                    // else reset to center? but we don't want to reset aggressively
+                    // we will only reset if it's way out of bounds? 
+                    // safer: reset to center on resize
+                    resetYesButtonPosition();
+                }
+            }
+        });
+
+        // ----- initial reset (center) -----
+        resetYesButtonPosition();
+
+        // ----- ensure yes button is never clipped -----
+        // we also add a mutation observer? not needed, the getRandomPosition handles bounds.
+        // Also if the group size changes (like window resize), we adjust.
+
+        console.log('🍕 Hungry game ready!');
+    })();
+</script>
+</body>
+</html>

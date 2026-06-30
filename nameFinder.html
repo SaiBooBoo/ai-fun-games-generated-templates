@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baby Name Finder · with meaning</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f9f3f0 0%, #f0e6e0 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    /* main card */
+    .demo-card {
+      max-width: 860px;
+      width: 100%;
+      background: rgba(255, 250, 245, 0.75);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 3.5rem 3.5rem 2.5rem 2.5rem;
+      padding: 2.5rem 2.2rem;
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25),
+                  0 8px 24px -6px rgba(120, 80, 70, 0.15);
+      border: 1px solid rgba(255, 240, 230, 0.5);
+      transition: all 0.2s ease;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #3d2c26;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.2rem;
+    }
+    h1 i {
+      color: #cc8e7a;
+      font-size: 2rem;
+    }
+    .subhead {
+      color: #7a6258;
+      font-weight: 400;
+      font-size: 0.95rem;
+      margin-left: 0.3rem;
+      margin-bottom: 2rem;
+      border-left: 3px solid #dbb8ab;
+      padding-left: 1rem;
+      opacity: 0.8;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .subhead .back-link {
+      color: #7a6258;
+      cursor: pointer;
+      font-weight: 450;
+      background: rgba(235, 215, 205, 0.4);
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      border: 1px solid #dcc8be;
+      transition: 0.15s;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .subhead .back-link:hover {
+      background: #dbb8ab;
+      border-color: #be9b8e;
+      color: #2f221d;
+    }
+    .subhead .back-link i {
+      font-size: 0.8rem;
+    }
+
+    /* search bar */
+    .search-section {
+      background: white;
+      border-radius: 60px;
+      padding: 0.2rem 0.2rem 0.2rem 1.8rem;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 6px 16px rgba(150, 100, 80, 0.10);
+      border: 1px solid #f0ded6;
+      transition: box-shadow 0.2s;
+      margin-bottom: 2rem;
+    }
+    .search-section:focus-within {
+      box-shadow: 0 8px 20px rgba(180, 120, 100, 0.18);
+      border-color: #dbb8ab;
+    }
+    .search-section i {
+      color: #b39284;
+      font-size: 1.1rem;
+      margin-right: 0.3rem;
+    }
+    .search-section input {
+      border: none;
+      padding: 1rem 0.8rem 1rem 0.2rem;
+      font-size: 1rem;
+      width: 100%;
+      background: transparent;
+      outline: none;
+      color: #2f221d;
+      font-weight: 450;
+    }
+    .search-section input::placeholder {
+      color: #b9a398;
+      font-weight: 300;
+      letter-spacing: 0.3px;
+    }
+    .search-section button {
+      background: #dbb8ab;
+      border: none;
+      border-radius: 40px;
+      padding: 0.8rem 1.8rem;
+      font-weight: 500;
+      color: #2f221d;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 4px 8px rgba(170, 120, 100, 0.15);
+      border: 1px solid #dbb8ab;
+      letter-spacing: 0.3px;
+    }
+    .search-section button:hover {
+      background: #ccaaa0;
+      transform: scale(0.97);
+      border-color: #be9b8e;
+      box-shadow: 0 2px 6px rgba(160, 110, 90, 0.2);
+    }
+    .search-section button i {
+      color: #3d2c26;
+      font-size: 0.9rem;
+    }
+
+    /* toggle group */
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 0.8rem;
+      margin-bottom: 2rem;
+      background: rgba(235, 220, 212, 0.3);
+      padding: 0.8rem 1.2rem;
+      border-radius: 60px;
+      backdrop-filter: blur(2px);
+      justify-content: center;
+    }
+    .toggle-btn {
+      background: transparent;
+      border: 1px solid #dcc8be;
+      padding: 0.6rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #4d3830;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+      background: rgba(255, 245, 240, 0.5);
+      letter-spacing: 0.2px;
+    }
+    .toggle-btn i {
+      font-size: 0.9rem;
+      color: #9f7b6b;
+    }
+    .toggle-btn.active {
+      background: #3d2c26;
+      border-color: #3d2c26;
+      color: #f9ede8;
+      box-shadow: 0 6px 12px rgba(60, 40, 35, 0.20);
+    }
+    .toggle-btn.active i {
+      color: #f0d6cb;
+    }
+    .toggle-btn:not(.active):hover {
+      background: #e7d5cc;
+      border-color: #cbb2a6;
+    }
+
+    /* results grid / detail view */
+    .results-container {
+      margin-top: 0.5rem;
+      min-height: 240px;
+    }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    .name-item {
+      background: rgba(255, 248, 244, 0.7);
+      backdrop-filter: blur(2px);
+      border-radius: 40px;
+      padding: 0.9rem 1.2rem;
+      border: 1px solid #f0ded6;
+      box-shadow: 0 4px 8px rgba(130, 90, 75, 0.04);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.15s;
+      font-weight: 500;
+      color: #2f221d;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+    }
+    .name-item:hover {
+      background: white;
+      border-color: #dbb8ab;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(150, 100, 80, 0.10);
+    }
+    .name-item .gender-badge {
+      font-size: 0.7rem;
+      background: #e7d5cc;
+      padding: 0.2rem 0.7rem;
+      border-radius: 40px;
+      color: #4d3830;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+    .name-item .gender-badge i {
+      margin-right: 0.2rem;
+      font-size: 0.6rem;
+    }
+
+    /* detail view */
+    .detail-view {
+      background: rgba(255, 248, 244, 0.6);
+      backdrop-filter: blur(2px);
+      border-radius: 50px;
+      padding: 2.2rem 2.2rem 2rem;
+      border: 1px solid #f0ded6;
+      box-shadow: 0 8px 24px rgba(130, 90, 75, 0.06);
+      margin-top: 0.5rem;
+    }
+    .detail-view .detail-name {
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: #2f221d;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .detail-view .detail-name .detail-gender {
+      font-size: 1rem;
+      background: #e7d5cc;
+      padding: 0.2rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 450;
+    }
+    .detail-view .detail-meaning {
+      margin-top: 1.5rem;
+      font-size: 1.1rem;
+      color: #3d2c26;
+      background: rgba(235, 220, 212, 0.25);
+      padding: 1.2rem 1.8rem;
+      border-radius: 40px;
+      border-left: 4px solid #dbb8ab;
+      line-height: 1.6;
+    }
+    .detail-view .detail-meaning i {
+      color: #b39284;
+      margin-right: 0.6rem;
+    }
+    .detail-view .detail-extra {
+      margin-top: 1.2rem;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: #6f5b50;
+    }
+    .detail-view .detail-extra span {
+      background: rgba(235, 215, 205, 0.2);
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+    }
+    .empty-message {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #7a6258;
+      background: rgba(235, 220, 212, 0.2);
+      border-radius: 60px;
+      border: 1px dashed #dcc8be;
+      backdrop-filter: blur(2px);
+    }
+    .empty-message i {
+      font-size: 2rem;
+      opacity: 0.5;
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+
+    .demo-note {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: #9a8176;
+      text-align: center;
+      border-top: 1px solid #ecdcd3;
+      padding-top: 1.6rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .demo-note span i {
+      margin-right: 0.3rem;
+      color: #b39284;
+    }
+
+    /* hidden utility */
+    .hidden {
+      display: none !important;
+    }
+
+    /* responsive */
+    @media (max-width: 550px) {
+      .demo-card { padding: 1.8rem 1.2rem; }
+      h1 { font-size: 1.8rem; }
+      .search-section { flex-wrap: wrap; background: transparent; box-shadow: none; padding: 0; border: none; gap: 0.5rem; }
+      .search-section input { background: white; border-radius: 60px; padding: 0.9rem 1.5rem; border: 1px solid #f0ded6; }
+      .search-section button { width: 100%; justify-content: center; padding: 0.9rem; }
+      .toggle-group { border-radius: 40px; padding: 0.7rem 0.8rem; }
+      .toggle-btn { flex: 1 0 auto; justify-content: center; padding: 0.5rem 0.8rem; font-size: 0.8rem; }
+      .results-grid { grid-template-columns: 1fr 1fr; }
+      .detail-view { padding: 1.5rem; }
+      .detail-view .detail-name { font-size: 2.2rem; }
+    }
+    @media (max-width: 400px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-card">
+    <h1>
+      <i class="fas fa-baby"></i> namefinder
+    </h1>
+    <div class="subhead">
+      <span><i class="fas fa-magnifying-glass" style="margin-right: 6px;"></i> demo · click a name for meaning</span>
+      <span class="back-link" id="backToListBtn"><i class="fas fa-arrow-left"></i> back to list</span>
+    </div>
+
+    <!-- search + toggles (always visible) -->
+    <div class="search-section">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search names... e.g. 'Leo', 'Aria'" />
+      <button id="searchButton"><i class="fas fa-arrow-right"></i> Search</button>
+    </div>
+
+    <div class="toggle-group" id="toggleGroup">
+      <button class="toggle-btn active" data-gender="all"><i class="fas fa-people-group"></i> All</button>
+      <button class="toggle-btn" data-gender="boy"><i class="fas fa-mars"></i> Boy</button>
+      <button class="toggle-btn" data-gender="girl"><i class="fas fa-venus"></i> Girl</button>
+      <button class="toggle-btn" data-gender="unisex"><i class="fas fa-venus-mars"></i> Unisex</button>
+    </div>
+
+    <!-- results & detail container -->
+    <div class="results-container" id="resultsContainer">
+      <!-- list view (grid) -->
+      <div id="listView">
+        <div class="results-grid" id="resultsGrid"></div>
+      </div>
+      <!-- detail view (hidden by default) -->
+      <div id="detailView" class="detail-view hidden">
+        <div class="detail-name">
+          <span id="detailName">—</span>
+          <span class="detail-gender" id="detailGender">—</span>
+        </div>
+        <div class="detail-meaning">
+          <i class="fas fa-feather-pointed"></i>
+          <span id="detailMeaning">meaning will appear here</span>
+        </div>
+        <div class="detail-extra">
+          <span><i class="fas fa-language"></i> origin: <span id="detailOrigin">varied</span></span>
+          <span><i class="fas fa-star"></i> popularity: <span id="detailPopularity">★ rising</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-note">
+      <span><i class="fas fa-circle-check"></i> 30+ names with meanings</span>
+      <span><i class="fas fa-arrow-pointer"></i> click any name</span>
+      <span><i class="fas fa-palette"></i> soft UI demo</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ----- enriched dataset with meanings -----
+      const BABY_NAMES = [
+        { name: "Leo", gender: "boy", meaning: "lion – brave and strong", origin: "Latin", popularity: "high" },
+        { name: "Olivia", gender: "girl", meaning: "olive tree – symbol of peace", origin: "Latin", popularity: "high" },
+        { name: "Aria", gender: "girl", meaning: "air or melody – beautiful and light", origin: "Italian", popularity: "high" },
+        { name: "Eli", gender: "boy", meaning: "ascended – my God", origin: "Hebrew", popularity: "moderate" },
+        { name: "Riley", gender: "unisex", meaning: "courageous – valiant", origin: "Irish", popularity: "moderate" },
+        { name: "Noah", gender: "boy", meaning: "rest, comfort", origin: "Hebrew", popularity: "high" },
+        { name: "Emma", gender: "girl", meaning: "universal – whole", origin: "Germanic", popularity: "high" },
+        { name: "Logan", gender: "unisex", meaning: "little hollow – from the Scottish clan", origin: "Scottish", popularity: "moderate" },
+        { name: "Amelia", gender: "girl", meaning: "work – industrious, striving", origin: "Germanic", popularity: "high" },
+        { name: "Mason", gender: "boy", meaning: "stone worker – craftsman", origin: "English", popularity: "moderate" },
+        { name: "Avery", gender: "unisex", meaning: "ruler of the elves – wise", origin: "English", popularity: "moderate" },
+        { name: "Ella", gender: "girl", meaning: "fairy maiden – light", origin: "Germanic", popularity: "high" },
+        { name: "James", gender: "boy", meaning: "supplanter – held by the heel", origin: "Hebrew", popularity: "high" },
+        { name: "Luna", gender: "girl", meaning: "moon – luminous", origin: "Latin", popularity: "high" },
+        { name: "Hunter", gender: "unisex", meaning: "one who hunts – bold", origin: "English", popularity: "moderate" },
+        { name: "Mia", gender: "girl", meaning: "mine – beloved", origin: "Italian", popularity: "high" },
+        { name: "Carter", gender: "boy", meaning: "transporter of goods – driver", origin: "English", popularity: "moderate" },
+        { name: "Quinn", gender: "unisex", meaning: "descendant of Conn – chief", origin: "Irish", popularity: "moderate" },
+        { name: "Scarlett", gender: "girl", meaning: "red – passionate", origin: "English", popularity: "moderate" },
+        { name: "Ezra", gender: "boy", meaning: "help – helper", origin: "Hebrew", popularity: "moderate" },
+        { name: "Rowan", gender: "unisex", meaning: "little redhead – tree of life", origin: "Irish", popularity: "moderate" },
+        { name: "Zara", gender: "girl", meaning: "blooming flower – princess", origin: "Arabic", popularity: "moderate" },
+        { name: "Milo", gender: "boy", meaning: "soldier – merciful", origin: "Germanic", popularity: "moderate" },
+        { name: "Sage", gender: "unisex", meaning: "wise – prophet", origin: "English", popularity: "moderate" },
+        { name: "Aurora", gender: "girl", meaning: "dawn – goddess of sunrise", origin: "Latin", popularity: "moderate" },
+        { name: "Finn", gender: "boy", meaning: "fair – white, blessed", origin: "Irish", popularity: "moderate" },
+        { name: "Ellis", gender: "unisex", meaning: "benevolent – kind", origin: "Welsh", popularity: "moderate" },
+        { name: "Nova", gender: "girl", meaning: "new – star explosion", origin: "Latin", popularity: "moderate" },
+        { name: "Arlo", gender: "boy", meaning: "barberry tree – strong", origin: "English", popularity: "moderate" },
+        { name: "Parker", gender: "unisex", meaning: "keeper of the park – guardian", origin: "English", popularity: "moderate" },
+        { name: "Iris", gender: "girl", meaning: "rainbow – messenger", origin: "Greek", popularity: "moderate" },
+        { name: "Theo", gender: "boy", meaning: "gift of God – divine", origin: "Greek", popularity: "moderate" }
+      ];
+
+      // DOM refs
+      const searchInput = document.getElementById('searchInput');
+      const searchButton = document.getElementById('searchButton');
+      const resultsGrid = document.getElementById('resultsGrid');
+      const toggleButtons = document.querySelectorAll('.toggle-btn');
+      const listView = document.getElementById('listView');
+      const detailView = document.getElementById('detailView');
+      const backToListBtn = document.getElementById('backToListBtn');
+
+      // detail fields
+      const detailName = document.getElementById('detailName');
+      const detailGender = document.getElementById('detailGender');
+      const detailMeaning = document.getElementById('detailMeaning');
+      const detailOrigin = document.getElementById('detailOrigin');
+      const detailPopularity = document.getElementById('detailPopularity');
+
+      // state
+      let activeGender = 'all';
+      let currentSearchTerm = '';
+      let selectedName = null; // store full name object
+
+      // ----- render list -----
+      function renderList() {
+        let filtered = [...BABY_NAMES];
+        if (activeGender !== 'all') {
+          filtered = filtered.filter(item => item.gender === activeGender);
+        }
+        const term = currentSearchTerm.trim().toLowerCase();
+        if (term !== '') {
+          filtered = filtered.filter(item => 
+            item.name.toLowerCase().includes(term)
+          );
+        }
+
+        if (filtered.length === 0) {
+          resultsGrid.innerHTML = `
+            <div class="empty-message">
+              <i class="fas fa-face-smile-wink"></i>
+              <span>No names found · try a different search</span>
+            </div>
+          `;
+          return;
+        }
+
+        let html = '';
+        filtered.forEach(item => {
+          let icon = '';
+          let label = '';
+          if (item.gender === 'boy') {
+            icon = '<i class="fas fa-mars"></i>';
+            label = 'Boy';
+          } else if (item.gender === 'girl') {
+            icon = '<i class="fas fa-venus"></i>';
+            label = 'Girl';
+          } else {
+            icon = '<i class="fas fa-venus-mars"></i>';
+            label = 'Unisex';
+          }
+          // data attribute for name (to find object later)
+          html += `
+            <div class="name-item" data-name="${item.name}">
+              <span>${item.name}</span>
+              <span class="gender-badge">${icon} ${label}</span>
+            </div>
+          `;
+        });
+        resultsGrid.innerHTML = html;
+
+        // attach click listeners to each name-item
+        document.querySelectorAll('.name-item').forEach(el => {
+          el.addEventListener('click', function(e) {
+            const name = this.getAttribute('data-name');
+            const found = BABY_NAMES.find(n => n.name === name);
+            if (found) {
+              showDetail(found);
+            }
+          });
+        });
+      }
+
+      // ----- show detail view -----
+      function showDetail(nameObj) {
+        selectedName = nameObj;
+        // fill detail
+        detailName.textContent = nameObj.name;
+        // gender badge
+        let genderLabel = '';
+        if (nameObj.gender === 'boy') genderLabel = '👦 Boy';
+        else if (nameObj.gender === 'girl') genderLabel = '👧 Girl';
+        else genderLabel = '🧑 Unisex';
+        detailGender.textContent = genderLabel;
+        detailMeaning.textContent = nameObj.meaning || 'a beautiful name with a lovely story.';
+        detailOrigin.textContent = nameObj.origin || 'varied';
+        // popularity with stars
+        let pop = nameObj.popularity || 'moderate';
+        if (pop === 'high') pop = '★ high';
+        else if (pop === 'moderate') pop = '★ moderate';
+        else pop = '★ rising';
+        detailPopularity.textContent = pop;
+
+        // swap views
+        listView.classList.add('hidden');
+        detailView.classList.remove('hidden');
+        // scroll to detail
+        detailView.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      // ----- back to list -----
+      function backToList() {
+        listView.classList.remove('hidden');
+        detailView.classList.add('hidden');
+        selectedName = null;
+        // re-render list (to reflect any changes, though none)
+        renderList();
+      }
+
+      // ----- toggle gender -----
+      function setActiveGender(gender) {
+        activeGender = gender;
+        toggleButtons.forEach(btn => {
+          const btnGender = btn.getAttribute('data-gender');
+          if (btnGender === gender) btn.classList.add('active');
+          else btn.classList.remove('active');
+        });
+        // if detail is open, close it (go back to list)
+        if (!listView.classList.contains('hidden') === false) {
+          backToList();
+        } else {
+          renderList();
+        }
+      }
+
+      // ----- search update -----
+      function updateSearchTerm(term) {
+        currentSearchTerm = term;
+        if (!listView.classList.contains('hidden') === false) {
+          // if detail is open, close it
+          backToList();
+        } else {
+          renderList();
+        }
+      }
+
+      // ----- event listeners -----
+
+      // toggle clicks
+      toggleButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const gender = this.getAttribute('data-gender');
+          setActiveGender(gender);
+        });
+      });
+
+      // search button
+      searchButton.addEventListener('click', function() {
+        const term = searchInput.value;
+        updateSearchTerm(term);
+      });
+
+      // search input enter
+      searchInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const term = searchInput.value;
+          updateSearchTerm(term);
+        }
+      });
+
+      // back to list button
+      backToListBtn.addEventListener('click', backToList);
+
+      // init
+      setActiveGender('all');
+      currentSearchTerm = '';
+      renderList();
+      // ensure detail hidden
+      detailView.classList.add('hidden');
+      listView.classList.remove('hidden');
+
+      console.log('✨ Baby name demo with detail view ready');
+    })();
+  </script>
+</body>
+</html>
